@@ -2,8 +2,8 @@ name: Sync Substack RSS to site/data.json
 
 on:
   schedule:
-    # Runs daily at 08:00 UTC
-    - cron: "0 8 * * *"
+    # Runs every 2 hours
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
