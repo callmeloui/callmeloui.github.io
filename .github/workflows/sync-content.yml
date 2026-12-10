@@ -1,10 +1,31 @@
-name: Sync Substack RSS to site/data.json
+name: Sync Substack Post to site/data.json
+
+# Note: Substack's Cloudflare WAF returns HTTP 403 to GitHub Actions' Azure IP range,
+# so scheduled polling from GitHub-hosted runners is disabled to avoid failure emails.
+# Trigger manually via workflow_dispatch (with post details) or from an RSS webhook
+# (IFTTT / Zapier / Make) via repository_dispatch, or run `python3 scripts/sync_substack.py` locally.
 
 on:
-  schedule:
-    # Runs every 2 hours
-    - cron: "0 */2 * * *"
   workflow_dispatch:
+    inputs:
+      title:
+        description: "Optional: post title (leave blank to try direct RSS fetch)"
+        required: false
+        type: string
+      url:
+        description: "Optional: Substack post URL"
+        required: false
+        type: string
+      description:
+        description: "Optional: short subtitle / excerpt"
+        required: false
+        type: string
+      date:
+        description: "Optional: publish date (YYYY-MM-DD, defaults to today UTC)"
+        required: false
+        type: string
+  repository_dispatch:
+    types: [substack_post]
 
 permissions:
   contents: write
@@ -39,8 +60,64 @@ jobs:
           print(f"hash={h}")
           ' >> "$GITHUB_OUTPUT"
 
-      - name: Sync Substack RSS feed
-        run: python3 scripts/sync_substack.py
+      - name: Add dispatched post or attempt RSS sync
+        env:
+          POST_TITLE: ${{ inputs.title || github.event.client_payload.title }}
+          POST_URL: ${{ inputs.url || github.event.client_payload.url }}
+          POST_DESC: ${{ inputs.description || github.event.client_payload.description }}
+          POST_DATE: ${{ inputs.date || github.event.client_payload.date }}
+        run: |
+          if [[ -n "$POST_TITLE" && -n "$POST_URL" ]]; then
+            python3 - << 'PY'
+          import json, os, re
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from sync_substack import infer_strand, slug_from_url, format_dates
+
+          data_path = Path("site/data.json")
+          data = json.loads(data_path.read_text(encoding="utf-8"))
+
+          title = os.environ["POST_TITLE"].strip()
+          url = os.environ["POST_URL"].strip()
+          desc = os.environ.get("POST_DESC", "").strip()
+          date_str = os.environ.get("POST_DATE", "").strip()
+
+          dt = None
+          if date_str:
+              try:
+                  dt = datetime.fromisoformat(date_str[:10]).replace(tzinfo=timezone.utc)
+              except Exception:
+                  dt = None
+          iso_date, display_date = format_dates(dt)
+
+          posts = data.setdefault("writing", {}).setdefault("posts", [])
+          norm_url = url.rstrip("/")
+          posts = [p for p in posts if p.get("url", "").rstrip("/") != norm_url]
+          posts.append({
+              "id": slug_from_url(url),
+              "source": "substack",
+              "source_label": "Substack",
+              "strand": infer_strand(title, desc),
+              "language": "EN",
+              "date": iso_date,
+              "date_display": display_date,
+              "title": title,
+              "description": desc,
+              "url": url,
+          })
+          posts.sort(key=lambda p: p.get("date", ""), reverse=True)
+          data["writing"]["posts"] = posts
+          now_utc = datetime.now(timezone.utc)
+          data.setdefault("meta", {})["substack_synced_at_utc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+          data["meta"]["last_updated"] = now_utc.strftime("%B %Y")
+          data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print(f"Added/updated post: {title}")
+          PY
+          else
+            python3 scripts/sync_substack.py
+          fi
 
       - name: Check whether writing list changed
         id: check
@@ -52,10 +129,8 @@ jobs:
           ')"
           if [[ "$NEW_HASH" != "${{ steps.before.outputs.hash }}" ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Substack feed updated (hash=$NEW_HASH)."
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No new Substack posts; skipping commit."
           fi
 
       - name: Commit updated site/data.json
@@ -65,7 +140,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data.json
           DATE_UTC="$(date -u +%Y-%m-%d)"
-          git commit -m "content: automated Substack RSS sync (${DATE_UTC})"
+          git commit -m "content: sync Substack post (${DATE_UTC})"
           git push
 
       - name: Setup Pages

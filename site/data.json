@@ -2,7 +2,7 @@
   "meta": {
     "site_url": "https://callmeloui.github.io",
     "substack_feed_url": "https://leonardengmann.substack.com/feed",
-    "substack_synced_at_utc": "2026-12-10T11:17:31Z",
+    "substack_synced_at_utc": "2026-12-10T16:41:39Z",
     "last_updated": "December 2026"
   },
   "profile": {
@@ -239,6 +239,18 @@
     "substack_url": "https://leonardengmann.substack.com",
     "substack_description": "How we build the systems we need: universities, research ecosystems, innovation capacity. Writing about AI, institutions, policy, and strategy in Europe (English + German).",
     "posts": [
+      {
+        "id": "if-labs-think-rsi-is-close-they-have",
+        "source": "substack",
+        "source_label": "Substack",
+        "strand": "governance",
+        "language": "EN",
+        "date": "2026-12-10",
+        "date_display": "Dec 10, 2026",
+        "title": "If Labs Think RSI Is Close, They Have Every Incentive to Throttle Public Models",
+        "description": "What the late-2026 AI pacing debate is really about, why safety and moat-building now point in the exact same direction, and what live Epoch AI data actually shows today.",
+        "url": "https://leonardengmann.substack.com/p/if-labs-think-rsi-is-close-they-have"
+      },
       {
         "id": "the-heilbronn-model-reverse-engineered",
         "source": "substack",

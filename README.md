@@ -26,7 +26,7 @@ callmeloui.github.io/
 
 Everything on both `index.html` and `cv.html` renders from `site/data.json`:
 
-- **Substack posts** sync automatically every day at 08:00 UTC via `.github/workflows/sync-content.yml` (or run `python3 scripts/sync_substack.py` locally). Manual strand tags (`interp`, `governance`, `policy`), language badges, and external articles (e.g. *Der Wiarda-Blog*) are preserved across syncs.
+- **Substack posts**: run `python3 scripts/sync_substack.py` locally (pulls `https://leonardengmann.substack.com/feed` while preserving manual strand tags, language badges, and external articles like *Der Wiarda-Blog*), commit `site/data.json`, and push. *(Note: Substack's Cloudflare WAF returns HTTP 403 to GitHub Actions' Azure IP range, so scheduled polling from GitHub runners is disabled; `.github/workflows/sync-content.yml` supports instant push-based updates via GitHub's manual **Run workflow** form or an IFTTT/Zapier/Make RSS → `repository_dispatch` webhook.)*
 - **Publishing an upcoming preprint** (e.g., *Offset, Not Barrier*):
   1. In `site/data.json`, find `"id": "offset-not-barrier"`.
   2. Change `"status"` from `"forthcoming"` to `"published"` and `"status_label"` to `"Preprint · Dec 2026"`.
