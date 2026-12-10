@@ -1,0 +1,91 @@
+name: Sync Substack RSS to site/data.json
+
+on:
+  schedule:
+    # Runs daily at 08:00 UTC
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Save previous writing fingerprint
+        id: before
+        run: |
+          python3 -c '
+          import hashlib, json
+          d = json.load(open("site/data.json"))
+          h = hashlib.sha256(json.dumps(d.get("writing", {}), sort_keys=True).encode()).hexdigest()
+          print(f"hash={h}")
+          ' >> "$GITHUB_OUTPUT"
+
+      - name: Sync Substack RSS feed
+        run: python3 scripts/sync_substack.py
+
+      - name: Check whether writing list changed
+        id: check
+        run: |
+          NEW_HASH="$(python3 -c '
+          import hashlib, json
+          d = json.load(open("site/data.json"))
+          print(hashlib.sha256(json.dumps(d.get("writing", {}), sort_keys=True).encode()).hexdigest())
+          ')"
+          if [[ "$NEW_HASH" != "${{ steps.before.outputs.hash }}" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Substack feed updated (hash=$NEW_HASH)."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new Substack posts; skipping commit."
+          fi
+
+      - name: Commit updated site/data.json
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data.json
+          DATE_UTC="$(date -u +%Y-%m-%d)"
+          git commit -m "content: automated Substack RSS sync (${DATE_UTC})"
+          git push
+
+      - name: Setup Pages
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload updated site/ artifact
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "site"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy refreshed site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

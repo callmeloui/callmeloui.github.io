@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "site_url": "https://callmeloui.github.io",
+    "substack_feed_url": "https://leonardengmann.substack.com/feed",
+    "substack_synced_at_utc": "2026-12-10T11:17:31Z",
+    "last_updated": "December 2026"
+  },
+  "profile": {
+    "name": "Leonard Engmann",
+    "role": "MSc Researcher · Mechanistic Interpretability · AI Governance & Science Policy",
+    "affiliation": "University of Potsdam / Hasso Plattner Institute (HPI)",
+    "location": "Berlin, Germany",
+    "tagline": "Testing what interpretability claims, public capability benchmarks, and institutional designs actually hold up under scrutiny.",
+    "bio": [
+      "I am a Master's researcher in Computational Science at the University of Potsdam and the Hasso Plattner Institute (HPI), working at the intersection of mechanistic interpretability, AI governance, and science policy.",
+      "My technical work audits routing and post-hoc weight interventions in sparse Mixture-of-Experts (MoE) models using causal methods—asking what observational evidence actually licenses us to claim. Alongside this, I build outside-in empirical trackers for frontier AI governance and write on ownership structures, universities, and research capacity in Europe."
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "handle": "@callmeloui",
+        "url": "https://github.com/callmeloui",
+        "primary": true
+      },
+      {
+        "label": "Substack",
+        "handle": "leonardengmann.substack.com",
+        "url": "https://leonardengmann.substack.com",
+        "primary": true
+      },
+      {
+        "label": "alphaXiv",
+        "handle": "@leonard-engmann",
+        "url": "https://www.alphaxiv.org/@leonard-engmann",
+        "primary": true
+      },
+      {
+        "label": "Email",
+        "handle": "leo.engmann@gmail.com",
+        "url": "mailto:leo.engmann@gmail.com",
+        "primary": true
+      }
+    ]
+  },
+  "strands": [
+    {
+      "id": "interp",
+      "number": "01",
+      "short_label": "MoE Interpretability",
+      "title": "Mechanistic Interpretability & Causal Audits",
+      "accent": "teal",
+      "question": "What do observational routing metrics and post-hoc weight edits actually license us to claim once tested causally?",
+      "summary": "Empirical and philosophy-of-science audits of sparse Mixture-of-Experts architectures (OLMoE, Qwen-MoE, DeepSeek), separating population-level routing summaries from token-level causal importance and diagnosing what relearning attacks actually measure."
+    },
+    {
+      "id": "governance",
+      "number": "02",
+      "short_label": "AI Governance & Trackers",
+      "title": "Frontier AI Governance & Empirical Trackers",
+      "accent": "rust",
+      "question": "How can outsiders measure the public/private AI gap, and how do ownership structures shape frontier restraint?",
+      "summary": "Reproducible outside-in measurement of frontier model release lags and capability throttling via Epoch AI data, paired with institutional analysis of foundation ownership and the restraint problem in frontier AI."
+    },
+    {
+      "id": "policy",
+      "number": "03",
+      "short_label": "Science Policy & Writing",
+      "title": "Science Policy, Institutions & Public Writing",
+      "accent": "steel",
+      "question": "How do universities, philanthropic foundations, and European research ecosystems build durable scientific capacity?",
+      "summary": "Long-form essays on Substack and German science-policy outlets examining institutional strategy (the Heilbronn model, HPI's expansion), alongside university teaching on the ethics and politics of AI."
+    }
+  ],
+  "featured_artifact": {
+    "kicker": "Featured Live Artifact · Weekly Epoch AI Refresh",
+    "title": "The Dulling Index",
+    "subtitle": "Live Public/Private AI Gap Tracker: Are Frontier Labs Holding Back or Throttling Public Models, and by How Much?",
+    "description": "Zero-backend interactive web publication, 5-page public research brief, and reproducible Python pipeline combining Release-Lag Forensics across 34 frontier and open-weight models with bootstrapped domain-specific Epoch ECI and Cyber ECI trajectories (B=300).",
+    "strand": "governance",
+    "stats": [
+      {
+        "label": "Cadence",
+        "value": "Weekly (Mon)"
+      },
+      {
+        "label": "Coverage",
+        "value": "34 Lag / 182 ECI"
+      },
+      {
+        "label": "Pipeline",
+        "value": "Python 3.12 · Open"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open Live Tracker",
+        "url": "https://callmeloui.github.io/dulling-index/",
+        "style": "primary"
+      },
+      {
+        "label": "5-Page Brief (PDF)",
+        "url": "https://callmeloui.github.io/dulling-index/paper.pdf",
+        "style": "secondary"
+      },
+      {
+        "label": "GitHub Repo & Data",
+        "url": "https://github.com/callmeloui/dulling-index",
+        "style": "secondary"
+      }
+    ]
+  },
+  "works": [
+    {
+      "id": "from-observation-to-intervention",
+      "type": "paper",
+      "strand": "interp",
+      "status": "published",
+      "status_label": "ICML 2026 PhilML · Poster",
+      "year": 2026,
+      "date": "2026-06-09",
+      "date_display": "Jun 2026",
+      "title": "From Observation to Intervention: A Causal Audit of Expert Importance in Mixture-of-Experts Models",
+      "authors": "Leonard Engmann, Christian Medeiros Adriano, Holger Giese",
+      "venue": "ICML 2026 Workshop on Philosophy of Science Meets Machine Learning (PhilML)",
+      "summary": "A token-level causal ablation audit across OLMoE-1B-7B, Qwen1.5-MoE-A2.7B, and DeepSeek-V2-Lite showing that population-level routing and activation summaries do not predict causal expert importance (all 60 metric–layer cells stay below Cohen's d = 0.23), while an identical-n per-token routing control recovers clear causal signal (d = +0.231, p = 0.0013).",
+      "abstract": "Interpretability methods routinely use population-level summary statistics over observed model behaviour to license claims about the effects of targeted interventions on specific computations; in Pearl's terms, they treat rung-1 associational evidence as if it supported rung-2 interventional conclusions, a move whose validity is rarely tested. We examine one concrete instance: the use of routing statistics in Mixture-of-Experts (MoE) pruning, where utilization rates, activation norms, and routing weight distributions are treated as predictors of which experts can be removed without functional cost. A token-level interventional audit across three high-redundancy MoE architectures (OLMoE-1B-7B-0924, Qwen1.5-MoE-A2.7B, DeepSeek-V2-Lite) finds no observational metric predicts causal expert importance in any model: across all 60 metric-layer combinations effect sizes stay below Cohen's d = 0.23, and no metric is reliably positive under our corrected, dual-test criterion. A per-token routing weight control, run with identical n, rules out insufficient power, recovering a signal whose CI excludes zero at OLMoE's final MoE layer (d = +0.231, 95% CI [+0.09, +0.37], p = 0.0013). Existing pruning methods succeed in this regime not by identifying dispensable experts but because early-layer redundancy renders most selection criteria interchangeable.",
+      "links": [
+        {
+          "label": "arXiv:2606.10703",
+          "url": "https://arxiv.org/abs/2606.10703"
+        },
+        {
+          "label": "alphaXiv",
+          "url": "https://www.alphaxiv.org/abs/2606.10703"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/callmeloui/observational_metrics"
+        }
+      ],
+      "bibtex": "@inproceedings{engmann2026observation,\n  title={From Observation to Intervention: A Causal Audit of Expert Importance in Mixture-of-Experts Models},\n  author={Engmann, Leonard and Medeiros Adriano, Christian and Giese, Holger},\n  booktitle={ICML 2026 Workshop on Philosophy of Science Meets Machine Learning (PhilML)},\n  year={2026},\n  eprint={2606.10703},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG}\n}"
+    },
+    {
+      "id": "offset-not-barrier",
+      "type": "paper",
+      "strand": "interp",
+      "status": "forthcoming",
+      "status_label": "Preprint Forthcoming · Dec 2026",
+      "year": 2026,
+      "date": "2026-12-18",
+      "date_display": "Forthcoming Dec 2026",
+      "title": "Offset, Not Barrier: What Relearning Attacks Measure after Expert Removal in MoE Models",
+      "authors": "Leonard Engmann",
+      "venue": "Preprint in preparation (arXiv, expected December 2026)",
+      "summary": "Follow-up empirical study testing whether hazardous capabilities (WMDP-cyber and WMDP-bio) localize in specific routed experts across OLMoE-1B-7B, Qwen1.5-MoE-A2.7B, and Qwen3-30B-A3B, and diagnosing the baseline and measurement traps that flip relearning-attack verdicts.",
+      "abstract": "",
+      "links": [],
+      "bibtex": "",
+      "_release_checklist": "When the preprint posts on arXiv: change status to 'preprint', update status_label to 'Preprint · Dec 2026', add arXiv/explainer/code links, and paste final abstract + BibTeX."
+    },
+    {
+      "id": "dulling-index-artifact",
+      "type": "artifact",
+      "strand": "governance",
+      "status": "published",
+      "status_label": "Live Tracker · Weekly Refresh",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_display": "Dec 2026 · Live",
+      "title": "The Dulling Index: Live Public/Private AI Gap Tracker",
+      "authors": "Leonard Engmann",
+      "venue": "Interactive Web Publication, 5-Page Public Brief & Open Data Pipeline",
+      "summary": "Outside-in audit built on Epoch AI's Capabilities Index (ECI) and Cyber ECI, combining source-linked release-lag forensics across 34 frontier models with bootstrapped domain-specific capability trajectories (AI R&D & SWE vs. general controls). Automatically refreshes every Monday via GitHub Actions.",
+      "abstract": "",
+      "links": [
+        {
+          "label": "Live Tracker",
+          "url": "https://callmeloui.github.io/dulling-index/"
+        },
+        {
+          "label": "5-Page Brief (PDF)",
+          "url": "https://callmeloui.github.io/dulling-index/paper.pdf"
+        },
+        {
+          "label": "GitHub & Pipeline",
+          "url": "https://github.com/callmeloui/dulling-index"
+        }
+      ],
+      "bibtex": ""
+    },
+    {
+      "id": "built-to-wait",
+      "type": "paper",
+      "strand": "governance",
+      "status": "working",
+      "status_label": "Working Paper · In Preparation",
+      "year": 2026,
+      "date": "2026-11-01",
+      "date_display": "2026 · Working Paper",
+      "title": "Built to Wait, Not Built to Stop: Foundation Ownership and the Restraint Problem in Frontier AI",
+      "authors": "Leonard Engmann",
+      "venue": "Working paper, in preparation for journal submission",
+      "summary": "Examines how foundation ownership structures, governance charters, and long-horizon institutional incentives shape whether frontier AI developers can credibly exercise restraint under competitive pressure.",
+      "abstract": "",
+      "links": [],
+      "bibtex": ""
+    },
+    {
+      "id": "observational-metrics-code",
+      "type": "artifact",
+      "strand": "interp",
+      "status": "published",
+      "status_label": "Open-Source Code",
+      "year": 2026,
+      "date": "2026-05-12",
+      "date_display": "May 2026",
+      "title": "observational_metrics: Mechanistic Audit Suite for MoE Pruning Metrics",
+      "authors": "Leonard Engmann",
+      "venue": "GitHub Repository · Companion Code to arXiv:2606.10703",
+      "summary": "Self-contained PyTorch and Hugging Face experiment scripts for per-token causal expert ablation, routing-weight controls, functional redistribution analysis, and progressive multi-layer ablation across OLMoE, Qwen1.5-MoE, and DeepSeek-V2-Lite.",
+      "abstract": "",
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/callmeloui/observational_metrics"
+        },
+        {
+          "label": "Paper (arXiv)",
+          "url": "https://arxiv.org/abs/2606.10703"
+        }
+      ],
+      "bibtex": ""
+    },
+    {
+      "id": "responsibility-of-science-ai",
+      "type": "teaching",
+      "strand": "policy",
+      "status": "published",
+      "status_label": "University Course · Adopted",
+      "year": 2024,
+      "date": "2024-04-01",
+      "date_display": "Summer 2024",
+      "title": "Responsibility of Science: AI — Course Design & Teaching",
+      "authors": "Leonard Engmann",
+      "venue": "University of Potsdam · Course Designer & Instructor",
+      "summary": "Designed and taught an interdisciplinary university course covering the philosophy, ethics, governance, and politics of artificial intelligence; subsequently adopted into the regular curriculum.",
+      "abstract": "",
+      "links": [],
+      "bibtex": ""
+    }
+  ],
+  "writing": {
+    "substack_url": "https://leonardengmann.substack.com",
+    "substack_description": "How we build the systems we need: universities, research ecosystems, innovation capacity. Writing about AI, institutions, policy, and strategy in Europe (English + German).",
+    "posts": [
+      {
+        "id": "the-heilbronn-model-reverse-engineered",
+        "source": "substack",
+        "source_label": "Substack · Director's Cut",
+        "strand": "policy",
+        "language": "EN",
+        "date": "2026-02-26",
+        "date_display": "Feb 26, 2026",
+        "title": "The Heilbronn Model, Reverse-Engineered (Director's cut)",
+        "description": "The most aggressive institutional construction in German research since reunification and the playbook behind it.",
+        "url": "https://leonardengmann.substack.com/p/the-heilbronn-model-reverse-engineered"
+      },
+      {
+        "id": "wiarda-heilbronn-modell",
+        "source": "external",
+        "source_label": "Der Wiarda-Blog · Guest Article",
+        "strand": "policy",
+        "language": "DE",
+        "date": "2026-02-24",
+        "date_display": "Feb 24, 2026",
+        "title": "Das Heilbronn-Modell, reverse-engineered",
+        "description": "German science-policy guest article analysing the Dieter Schwarz Foundation's institutional strategy in Heilbronn (~3,000 reads in 72 hours).",
+        "url": "https://www.jmwiarda.de/blog/2026/02/24/das-heilbronn-modell-reverse-engineered"
+      },
+      {
+        "id": "building-a-school-of-computation",
+        "source": "substack",
+        "source_label": "Substack",
+        "strand": "policy",
+        "language": "EN",
+        "date": "2026-01-27",
+        "date_display": "Jan 27, 2026",
+        "title": "Building a School of Computation: What HPI's Expansion Could Be",
+        "description": "HPI could leverage Germany's research infrastructure into a comprehensive AI institution. If the expansion builds capabilities, not just scale.",
+        "url": "https://leonardengmann.substack.com/p/building-a-school-of-computation"
+      }
+    ]
+  },
+  "cv": {
+    "education": [
+      {
+        "period": "2023–2026",
+        "degree": "MSc Computational Science",
+        "institution": "University of Potsdam / Hasso Plattner Institute (HPI)",
+        "details": "Current grade: 1.5 (German scale, 1.0 = best). Master's thesis submitted on causal validity of expert-specialization metrics in sparse Mixture-of-Experts models."
+      },
+      {
+        "period": "2017–2022",
+        "degree": "BSc Physics",
+        "institution": "University of Heidelberg",
+        "details": "Thesis on linear separability in hierarchically clustered binary datasets (Hebbian learning)."
+      }
+    ],
+    "experience": [
+      {
+        "period": "2025–2026",
+        "role": "Master's Thesis Researcher",
+        "organization": "University of Potsdam / Hasso Plattner Institute (HPI)",
+        "location": "Potsdam",
+        "bullets": [
+          "Developed the project independently from first principles (open-weight MoE efficiency and causal validity of the pruning/interpretability literature); replaced the initial topic after early empirical evidence showed it was unpromising.",
+          "Ran multi-architecture GPU experiments on OLMoE-1B-7B, Qwen1.5-MoE-A2.7B, and DeepSeek-V2-Lite, demonstrating that aggregate expert-specialization metrics fail to reliably predict token-level causal importance (supervisors: C. Medeiros Adriano, Prof. H. Giese)."
+        ]
+      },
+      {
+        "period": "Mar–Jun 2023",
+        "role": "Research Intern, AI Lab",
+        "organization": "ZF Friedrichshafen AG",
+        "location": "Saarbrücken",
+        "bullets": [
+          "Reimplemented a counterfactual explainable AI method (StyleGAN/StyleSpace) for image classifiers; adopted internally."
+        ]
+      },
+      {
+        "period": "Nov 2022–Jan 2023",
+        "role": "R&D Intern",
+        "organization": "DPH (Drones per Hour)",
+        "location": "Berlin",
+        "bullets": [
+          "Sole R&D engineer; replaced a bespoke 3D-printed airframe with a modular, non-DJI Pixhawk-based platform, built and flew the prototype, and integrated a LiDAR payload."
+        ]
+      },
+      {
+        "period": "Sep 2020–Jul 2021",
+        "role": "Research Intern",
+        "organization": "BCCN Berlin, Humboldt University (Prof. R. Kempter)",
+        "location": "Berlin",
+        "bullets": [
+          "Analysed neuronal recordings on GABA-driven inhibition in the barn owl Nucleus Laminaris using Python, NumPy, and SQL."
+        ]
+      }
+    ],
+    "teaching": [
+      {
+        "period": "2024",
+        "role": "Course Designer & Instructor",
+        "organization": "University of Potsdam",
+        "details": "Designed and taught Responsibility of Science: AI, covering the philosophy, ethics, governance, and politics of AI; since adopted into the university curriculum."
+      }
+    ],
+    "skills": {
+      "technical": [
+        "Python",
+        "PyTorch",
+        "Hugging Face",
+        "Causal Inference",
+        "HPC / GPU",
+        "Linux",
+        "Git",
+        "ROS",
+        "Pixhawk / LiDAR"
+      ],
+      "languages": [
+        "German (native)",
+        "English (fluent)",
+        "French (basic)",
+        "Spanish (basic)"
+      ]
+    }
+  }
+}
