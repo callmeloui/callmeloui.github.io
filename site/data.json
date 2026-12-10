@@ -29,9 +29,21 @@
         "primary": true
       },
       {
+        "label": "Google Scholar",
+        "handle": "Leonard Engmann",
+        "url": "https://scholar.google.com/citations?user=V9jwfLkAAAAJ",
+        "primary": true
+      },
+      {
         "label": "alphaXiv",
         "handle": "@leonard-engmann",
         "url": "https://www.alphaxiv.org/@leonard-engmann",
+        "primary": true
+      },
+      {
+        "label": "LinkedIn",
+        "handle": "in/leonard-engmann",
+        "url": "https://www.linkedin.com/in/leonard-engmann-a58660127/",
         "primary": true
       },
       {
@@ -134,7 +146,7 @@
           "url": "https://www.alphaxiv.org/abs/2606.10703"
         },
         {
-          "label": "Code",
+          "label": "Code (observational_metrics)",
           "url": "https://github.com/callmeloui/observational_metrics"
         }
       ],
@@ -203,32 +215,6 @@
       "summary": "Examines how foundation ownership structures, governance charters, and long-horizon institutional incentives shape whether frontier AI developers can credibly exercise restraint under competitive pressure.",
       "abstract": "",
       "links": [],
-      "bibtex": ""
-    },
-    {
-      "id": "observational-metrics-code",
-      "type": "artifact",
-      "strand": "interp",
-      "status": "published",
-      "status_label": "Open-Source Code",
-      "year": 2026,
-      "date": "2026-05-12",
-      "date_display": "May 2026",
-      "title": "observational_metrics: Mechanistic Audit Suite for MoE Pruning Metrics",
-      "authors": "Leonard Engmann",
-      "venue": "GitHub Repository · Companion Code to arXiv:2606.10703",
-      "summary": "Self-contained PyTorch and Hugging Face experiment scripts for per-token causal expert ablation, routing-weight controls, functional redistribution analysis, and progressive multi-layer ablation across OLMoE, Qwen1.5-MoE, and DeepSeek-V2-Lite.",
-      "abstract": "",
-      "links": [
-        {
-          "label": "GitHub Repo",
-          "url": "https://github.com/callmeloui/observational_metrics"
-        },
-        {
-          "label": "Paper (arXiv)",
-          "url": "https://arxiv.org/abs/2606.10703"
-        }
-      ],
       "bibtex": ""
     },
     {
