@@ -414,22 +414,28 @@
       const strand = strands[post.strand];
       const row = el("article", { className: "writing-item" }, [
         el("div", { className: "writing-date", text: post.date_display || post.date }),
-        el("div", {}, [
-          el("a", {
-            href: post.url,
-            target: "_blank",
-            rel: "noopener",
-            className: "writing-title",
-            text: `${post.title}\u00A0↗`,
-          }),
+        el("div", { className: "writing-body" }, [
+          el("div", { className: "writing-badges" }, [
+            el("span", {
+              className: strand ? tagClassForAccent(strand.accent) : "tag",
+              text: post.source_label || "Substack",
+            }),
+            post.language ? el("span", { className: "tag", text: post.language }) : null,
+          ]),
+          el(
+            "a",
+            {
+              href: post.url,
+              target: "_blank",
+              rel: "noopener",
+              className: "writing-title",
+            },
+            [
+              post.title,
+              el("span", { className: "writing-arrow", "aria-hidden": "true", text: "\u00A0↗" }),
+            ]
+          ),
           el("p", { className: "writing-excerpt", text: post.description }),
-        ]),
-        el("div", { className: "writing-badges" }, [
-          post.language ? el("span", { className: "tag", text: post.language }) : null,
-          el("span", {
-            className: strand ? tagClassForAccent(strand.accent) : "tag",
-            text: post.source_label || "Substack",
-          }),
         ]),
       ]);
       list.appendChild(row);
